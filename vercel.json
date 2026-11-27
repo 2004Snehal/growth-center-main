@@ -1,0 +1,1 @@
+{ "functions": { "api/gemini.js": { "maxDuration": 30 }, "api/openrouter.js": { "maxDuration": 30 } } }
