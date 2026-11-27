@@ -1,0 +1,13 @@
+{
+  "name": "growth-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusFest Growth Center: funnel analytics, diagnosis, budget planning, tasks and an AI growth analyst.",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/gemini.js && node --check api/openrouter.js && node --check api/_guard.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
