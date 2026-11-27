@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#120d0b" media="(prefers-color-scheme: dark)">
 <title>CampusFest Growth Center</title>
 <meta name="description" content="Attendee growth command center: funnel analytics, diagnosis, budget planning, task management and an embedded AI growth analyst.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +204,58 @@ details.tr pre{font-size:11px;max-height:200px;overflow:auto;background:var(--pa
 @media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:96px minmax(0,1fr) 78px}.cols3{grid-template-columns:minmax(0,1fr)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}
 .alert{grid-template-columns:6px minmax(0,1fr)}.alert .side{grid-column:2;align-items:flex-start;flex-direction:row}}
-
+/* ---------- responsive polish ---------- */
+.fab{gap:8px}.fab-s{display:none}
+.asof .ctx{display:flex;gap:6px;flex-wrap:wrap}
+.frow{grid-template-columns:minmax(84px,150px) minmax(48px,1fr) auto}
+.frow .num{min-width:64px}
+.board-wrap{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.col{scroll-snap-align:start}
+.tablewrap,.scroll{-webkit-overflow-scrolling:touch}
+td:first-child{white-space:normal}
+@media (max-width:860px){
+  :root{--tabh:60px}
+  body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+  .rail{padding:10px 16px;gap:0;justify-content:space-between}
+  .brand{font-size:19px;margin:0}.brand br{display:none}.brand span{margin-left:.25em}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:auto;height:calc(var(--tabh) + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .nav a{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;min-height:0;border-radius:10px;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1}
+  .nav svg{display:block;width:21px;height:21px}
+  .nav a:hover{background:transparent}
+  .nav a[aria-current=page]{background:transparent;color:var(--accent-ink)}
+  .nav .nl{font-size:0}.nav .nl::after{content:attr(data-short);font-size:10.5px}
+  .asof{padding:10px 16px;gap:8px}
+  .asof .date{width:100%;justify-content:space-between}
+  .asof input[type=range]{width:100%;height:28px}
+  .asof .spacer{display:none}
+  .chips.quick,.asof .ctx{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .chips.quick::-webkit-scrollbar,.asof .ctx::-webkit-scrollbar{display:none}
+  .chips.quick .chip,.asof .ctx .chip{flex:none}
+  .chip{height:32px;padding:0 12px}
+  .view{padding:18px 16px 48px}
+  input,select,textarea,.field input,.field select,.field textarea,.simrow input,.lever input[type=number],.cp-foot textarea,.asof input[type=date]{font-size:16px}
+  .btn{min-height:44px}.btn.small{min-height:38px}
+  .fab{right:16px;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 14px);min-height:46px;padding:0 16px}
+  .fab-l{display:none}.fab-s{display:inline}
+  .toast{bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 14px)}
+  .copilot{width:100vw;z-index:60}
+  .cp-foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .modal{align-items:flex-end;padding:0;z-index:85}
+  .modal .box{border-radius:16px 16px 0 0;max-height:92vh;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .board{grid-template-columns:repeat(4,minmax(260px,82vw))}
+  .board-wrap{margin:0 -16px;padding:0 16px 6px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+  .tablewrap{max-height:none}
+  .task .acts select{min-height:38px;font-size:16px}
+  .simrow{grid-template-columns:minmax(0,1fr) 112px}
+  .lever{grid-template-columns:auto minmax(0,1fr) 76px}
+  h2{font-size:22px}
+}
+@media (max-width:600px){
+  .kpi .v{font-size:26px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .alert{padding:12px 12px 12px 10px}
+  .grid2 .card,.grid2e .card{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -992,15 +1044,16 @@ const ICONS = {
   overview: '<path d="M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z"/>', campaigns: '<path d="M3 11l15-7v16L3 13zM18 9h3v6h-3z"/>', diagnose: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   plan: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', execute: '<path d="M4 5h16v4H4zM4 11h10v4H4zM4 17h7v4H4z"/>', data: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
 };
+const SHORT = { overview: 'Overview', campaigns: 'Campaigns', diagnose: 'Diagnose', plan: 'Plan', execute: 'Tasks', data: 'Data' };
 const LABEL = { overview: 'Overview', campaigns: 'Campaigns', diagnose: 'Diagnose', plan: 'Plan & decide', execute: 'Tasks', data: 'Data' };
 function shell() {
-  document.body.innerHTML = `<div class="app ${S.settings.docked && innerWidth >= 1400 ? 'copilot-docked' : ''}" id="app">
+  document.body.innerHTML = `<div class="app ${S.settings.docked && innerWidth >= 1600 ? 'copilot-docked' : ''}" id="app">
   <aside class="rail"><div class="brand">CampusFest<br><span>Growth Center</span></div><div class="brand-sub">Attendee growth · command center</div>
-  <nav class="nav">${VIEWS.map(v => `<a href="#${v}" data-v="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[v]}</svg>${LABEL[v]}</a>`).join('')}</nav>
+  <nav class="nav">${VIEWS.map(v => `<a href="#${v}" data-v="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[v]}</svg><span class="nl" data-short="${SHORT[v]}">${LABEL[v]}</span></a>`).join('')}</nav>
   <div class="rail-foot"><span id="savebadge" class="chip hold">Loading…</span><button class="btn ghost small" data-act="settings">AI &amp; settings</button><span>Data: CampusFest 2025 (fictional, synthetic). Built by Snehal Pal.</span></div></aside>
   <div class="main"><div class="asof" id="asofbar"></div><main class="view" id="view"></main></div>
   <aside class="copilot" id="copilot" aria-label="AI Growth Analyst"></aside></div>
-  <button class="btn accent fab" data-act="copilot">Ask the AI analyst</button>`;
+  <button class="btn accent fab" data-act="copilot" aria-label="Ask the AI analyst"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fab-l">Ask the AI analyst</span><span class="fab-s">Ask AI</span></button>`;
   setBadge(storageOk ? 'Saved in this browser' : 'Browser storage unavailable', !storageOk);
 }
 function asofBar() {
@@ -1009,10 +1062,10 @@ function asofBar() {
   const quick = [['2025-02-28', 'End Feb'], ['2025-03-14', '14 Mar'], ['2025-03-15', 'Plan revised'], ['2025-04-11', 'Event eve'], ['2025-04-13', 'Event end'], [b.max, 'Final']];
   $('#asofbar').innerHTML = `<div class="date"><label for="asofd">As of (end of day, IST)</label><input type="date" id="asofd" min="${b.min}" max="${b.max}" value="${d}"></div>
   <input type="range" id="asofr" min="0" max="${total}" value="${pos}" aria-label="As-of date slider">
-  <div class="chips">${quick.map(([q, l]) => `<button class="chip ${q === d ? 'on' : ''}" data-asof="${q}">${l}</button>`).join('')}</div>
+  <div class="chips quick">${quick.map(([q, l]) => `<button class="chip ${q === d ? 'on' : ''}" data-asof="${q}">${l}</button>`).join('')}</div>
   <span class="spacer"></span>
-  <span class="chip ${SNAP.phase === 'pre-event' ? 'warn' : SNAP.phase === 'event' ? 'accent' : 'hold'}">${SNAP.phase === 'pre-event' ? SNAP.days_to_event + ' days to event' : SNAP.phase === 'event' ? 'Event live' : 'Post-event'}</span>
-  <span class="chip">${tg ? 'Targets: ' + esc(tg.version) : 'No targets in force yet'}</span>`;
+  <span class="ctx"><span class="chip ${SNAP.phase === 'pre-event' ? 'warn' : SNAP.phase === 'event' ? 'accent' : 'hold'}">${SNAP.phase === 'pre-event' ? SNAP.days_to_event + ' days to event' : SNAP.phase === 'event' ? 'Event live' : 'Post-event'}</span>
+  <span class="chip">${tg ? 'Targets: ' + esc(tg.version) : 'No targets in force yet'}</span></span>`;
 }
 
 /* ---------- views ---------- */
@@ -1046,7 +1099,7 @@ function kpi(label, val, goal, prev, opt) {
   return `<div class="kpi ${opt.hero ? 'hero' : ''}"><div class="l">${label}</div><div class="v">${opt.money ? inr(val) : fi(val)}</div>
   <div class="t">${goal ? `${opt.goalLabel || 'Goal'} ${opt.money ? inr(goal) : fi(goal)} · ${pct(att, 0)}` : (opt.sub || '&nbsp;')}</div>
   ${goal ? `<div class="bar"><i style="width:${Math.min(100, (att || 0) * 100)}%"></i></div>` : ''}
-  <div class="t">${d === null ? '' : `<span class="delta ${opt.money ? '' : d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${opt.money ? inr(d) : fi(d)}</span> vs 7 days earlier`}</div></div>`;
+  <div class="t">${d === null ? '' : `${d === 0 ? 'No change' : `<span class="delta ${opt.money ? '' : d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${opt.money ? inr(d) : fi(d)}</span>`} vs 7 days earlier`}</div></div>`;
 }
 function vOverview(el) {
   const s = SNAP, T = s.totals, tg = s.target || {}, h = headline();
@@ -1271,7 +1324,7 @@ function settingsModal() {
   <div class="row" style="grid-column:1/-1"><button class="btn" type="submit">Save settings</button><button class="btn ghost" type="button" data-close>Close</button></div></form>
   <p class="note">The 0.76 default is the median show rate of large free events (PheedLoop, 1,070 events: ~24% no-show for 500+ attendee free events). It is only used before the event date; after it, actual check-ins are used.</p>`, fd => {
     st.provider = fd.provider; st.model = (fd.model || 'gemini-flash-latest').trim(); st.geminiKey = (fd.geminiKey || '').trim(); st.openrouterKey = (fd.openrouterKey || '').trim(); st.orModel = (fd.orModel || '').trim(); st.showRate = Math.min(1, Math.max(0.05, Number(fd.showRate) || 0.76)); st.walkins = Math.max(0, Number(fd.walkins) || 0); st.docked = fd.docked === '1';
-    log('Settings updated'); save(); $('#app').classList.toggle('copilot-docked', st.docked && innerWidth >= 1400); recompute(); render(); if (window.GCCopilot) window.GCCopilot.detect(true); toast('Settings saved');
+    log('Settings updated'); save(); $('#app').classList.toggle('copilot-docked', st.docked && innerWidth >= 1600); recompute(); render(); if (window.GCCopilot) window.GCCopilot.detect(true); toast('Settings saved');
   });
 }
 function readFile(accept, cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result), f.name); r.readAsText(f); }; i.click(); }
@@ -1344,7 +1397,7 @@ App.boot = function (data) {
   const b = bounds(); if (!S.settings.asof || S.settings.asof < b.min || S.settings.asof > b.max) S.settings.asof = b.max;
   recompute(); shell(); bind(); render();
   if (window.GCCopilot) window.GCCopilot.init(App);
-  window.addEventListener('resize', () => { const d = S.settings.docked && innerWidth >= 1400; const a = $('#app'); if (a && a.classList.contains('copilot-docked') !== d) { a.classList.toggle('copilot-docked', d); } });
+  window.addEventListener('resize', () => { const d = S.settings.docked && innerWidth >= 1600; const a = $('#app'); if (a && a.classList.contains('copilot-docked') !== d) { a.classList.toggle('copilot-docked', d); } });
   App.reload = () => { S = load(); rebuild(); render(); };
 };
 })();
@@ -1652,7 +1705,7 @@ function shell() {
   const el = $('#copilot');
   el.innerHTML = `<div class="cp-head"><div><div class="t">AI Growth Analyst</div><div class="s" id="cp-prov"></div></div><span class="spacer"></span><button class="btn ghost small" data-cp="clear">Clear</button><button class="btn ghost small" data-cp="close" aria-label="Close AI analyst">✕</button></div>
   <div class="cp-body" id="cp-body" aria-live="polite"></div>
-  <form class="cp-foot" id="cp-form"><textarea id="cp-in" rows="1" placeholder="Ask about performance, causes, budget moves, or tasks…" aria-label="Message the AI analyst"></textarea><button class="btn accent" id="cp-send" type="submit">Send</button></form>`;
+  <form class="cp-foot" id="cp-form"><textarea id="cp-in" rows="1" placeholder="Ask about goals, budget or tasks…" aria-label="Message the AI analyst"></textarea><button class="btn accent" id="cp-send" type="submit">Send</button></form>`;
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-cp],[data-sug],[data-prop],[data-setkey]'); if (!b) return;
     if (b.dataset.cp === 'close') return toggle(false);
