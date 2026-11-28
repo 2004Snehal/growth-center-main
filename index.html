@@ -21,7 +21,7 @@ LAYOUT: left rail navigation, sticky as-of bar, content to 1240px, copilot docke
 --ink:light-dark(#111111,#f3ede9);--muted:light-dark(#5d5753,#b3a9a2);--line:light-dark(#dcd6d1,#3a302b);
 --accent:#ff4a1c;--accent-ink:light-dark(#c4300c,#ff7a55);--accent-soft:light-dark(#ffe4db,#3a1a10);
 --good:light-dark(#0a7d4f,#3fcf8e);--good-soft:light-dark(#dcf3e8,#123224);--warn:light-dark(#a35f00,#f2b14c);--warn-soft:light-dark(#fbeccf,#3a2a10);
---hold:light-dark(#6a6460,#a89e97);--hold-soft:light-dark(#ecebea,#2b2522);
+--hold:light-dark(#6a6460,#a89e97);--hold-soft:light-dark(#ecebea,#2b2522);--bad:light-dark(#c8102e,#ff6b6b);
 --c1:#111111;--c2:#ff4a1c;--c3:#8a8380;
 --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);
 --fig:'Sofia Sans Condensed','Arial Narrow',sans-serif;--txt:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -36,7 +36,7 @@ button{cursor:pointer}
 a{color:var(--accent-ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
-.app.copilot-docked{grid-template-columns:200px minmax(0,1fr) 420px}
+.app.copilot-docked{grid-template-columns:200px minmax(0,1fr) clamp(340px,27vw,420px)}
 .rail{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
 .brand{font:800 22px/1.02 var(--fig);letter-spacing:-.01em;margin:0 6px 2px}
 .brand span{color:var(--accent)}
@@ -61,6 +61,32 @@ button.chip:hover{border-color:var(--ink)}
 .chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .chip.hold{background:var(--hold-soft);color:var(--hold);border-color:transparent}
 .spacer{flex:1}
+.datebtn{position:relative;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+.datebtn:hover{border-color:var(--ink)}
+.datebtn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.datebtn svg{width:16px;height:16px;color:var(--muted)}
+.asof .datebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.seg{display:inline-flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--panel)}
+.seg .chip{border:0;background:transparent;border-radius:7px;height:28px;padding:0 9px;color:var(--muted)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1599px) and (min-width:861px){.app.copilot-docked .asof input[type=range]{display:none}}
+.seg .chip:hover{color:var(--ink)}
+.seg .chip.on{background:var(--ink);color:var(--bg)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--hold);flex:none}
+.status.pre i{background:var(--warn)}.status.live i{background:var(--accent)}
+.status b{color:var(--ink);font-weight:700}
+.qbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:800;font-size:15px;line-height:1;flex:none}
+.qbtn:hover{border-color:var(--ink)}
+.aistat{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;text-align:left;font-size:13px;font-weight:700;color:var(--ink)}
+.aistat:hover{border-color:var(--ink)}
+.aistat .dot{width:9px;height:9px;border-radius:50%;background:var(--hold);flex:none}
+.aistat.on .dot{background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.aistat.off .dot{background:var(--warn)}
+.aistat small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.savest{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.savest svg{width:13px;height:13px;color:var(--good);flex:none}
+.savest.bad{color:var(--accent-ink)}.savest.bad svg{color:var(--accent-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;white-space:nowrap}
 .btn:hover{opacity:.9}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -74,11 +100,11 @@ h2{font:800 24px/1.1 var(--fig);margin:28px 0 10px;letter-spacing:-.005em}
 h3{font:700 16px/1.3 var(--txt);margin:0 0 6px}
 .lede{color:var(--muted);max-width:75ch;margin:0 0 18px}
 .note{font-size:12.5px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin:16px 0}
-.kpi{border-top:3px solid var(--ink);padding:10px 2px 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 16px;margin:16px 0}
+.kpi{border-top:3px solid var(--ink);padding:10px 2px 4px;display:flex;flex-direction:column}
 .kpi.hero{border-top-color:var(--accent)}
 .kpi .l{font-size:12.5px;font-weight:600;color:var(--muted)}
-.kpi .v{font:800 clamp(24px,2.3vw,36px)/1 var(--fig);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font:800 clamp(22px,2.1vw,36px)/1 var(--fig);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi.hero .v{color:var(--accent-ink)}
 .kpi .t{font-size:12.5px;color:var(--muted)}
 .bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:6px}
@@ -96,12 +122,35 @@ h3{font:700 16px/1.3 var(--txt);margin:0 0 6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:2px}
+.legend i.dot{background:radial-gradient(circle,currentColor 0 1.2px,transparent 1.5px) 0 50%/5px 3px repeat-x!important;height:3px}
 .funnel{display:flex;flex-direction:column;gap:8px}
 .frow{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13.5px}
 .frow .lab{font-weight:600}
 .frow .track{height:26px;background:var(--panel2);border-radius:4px;position:relative}
 .frow .track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:4px}
 .frow.vis .track i{background:var(--accent)}
+.funnel .frow.st .track i{background:color-mix(in srgb,var(--accent) var(--sh),var(--panel2))}
+.leak{margin:-4px 0 -2px;padding-left:min(160px,30%);font-size:12px;font-weight:700;color:var(--bad);display:flex;align-items:center;gap:6px}
+.leak::before{content:'';width:10px;height:10px;border-left:2px solid var(--bad);border-bottom:2px solid var(--bad);border-bottom-left-radius:4px;transform:translateY(-3px)}
+.leak span{font-weight:400;color:var(--muted)}
+.nexts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:4px 0 22px}
+.next{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-left:4px solid var(--hold);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.next.Cut{border-left-color:var(--accent)}.next.Scale{border-left-color:var(--good)}.next.Fix{border-left-color:var(--warn)}
+.next .nt{font-weight:700;font-size:14px;line-height:1.3}
+.next .nt b{font-family:var(--fig);font-size:16px}
+.next .ne{font-size:12.5px;color:var(--muted)}
+.next .btn{align-self:flex-start;margin-top:auto}
+.h-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px}
+.h-row h2{margin:0}
+.tour{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:9px 10px 9px 14px;margin:0 0 16px}
+.tour h3{margin:0;font-size:14px;flex:none}
+.tour .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--accent-ink);font-size:16px}
+.tour .x:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.tour ol{flex:1;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;counter-reset:t}
+.tour li{counter-increment:t;display:inline-flex;align-items:center;gap:6px;font-size:13.5px}
+.tour li::before{content:counter(t);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800}
+.tour .linkbtn,.tourm .linkbtn{border:0;background:none;padding:0;color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.tourm ol{padding-left:20px}.tourm li{margin:6px 0}
 .frow .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .frow .conv{display:block;font-size:11.5px;color:var(--muted)}
 .alerts{display:flex;flex-direction:column;gap:10px}
@@ -184,7 +233,7 @@ details.tr pre{font-size:11px;max-height:200px;overflow:auto;background:var(--pa
 .dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.copilot{transition:none}.dots i{animation:none}}
-.fab{position:fixed;right:18px;bottom:18px;z-index:40;box-shadow:var(--shadow);min-height:48px;border-radius:999px;padding:0 18px}
+.fab{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:40;box-shadow:var(--shadow);min-height:48px;border-radius:999px;padding:0 18px}
 .app.copilot-docked ~ .fab{display:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .box{background:var(--bg);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px;box-shadow:var(--shadow)}
@@ -228,9 +277,12 @@ td:first-child{white-space:normal}
   .asof .date{width:100%;justify-content:space-between}
   .asof input[type=range]{width:100%;height:28px}
   .asof .spacer{display:none}
-  .chips.quick,.asof .ctx{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;scrollbar-width:none}
-  .chips.quick::-webkit-scrollbar,.asof .ctx::-webkit-scrollbar{display:none}
-  .chips.quick .chip,.asof .ctx .chip{flex:none}
+  .asof .ctx{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .seg.quick{overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .seg.quick::-webkit-scrollbar,.asof .ctx::-webkit-scrollbar{display:none}
+  .seg.quick .chip,.asof .ctx .status{flex:none}
+  .leak{padding-left:0}
+  .tour{flex-wrap:wrap}.tour ol{order:3;flex-basis:100%;gap:8px 14px}.tour h3{flex:1}
   .chip{height:32px;padding:0 12px}
   .view{padding:18px 16px 48px}
   input,select,textarea,.field input,.field select,.field textarea,.simrow input,.lever input[type=number],.cp-foot textarea,.asof input[type=date]{font-size:16px}
@@ -641,7 +693,7 @@ td:first-child{white-space:normal}
       const proj = projection(M, snap, opts);
       if (snap.phase === 'pre-event') {
         const need = tg.registration_goal - T.registered; const days = Math.max(1, snap.days_to_event);
-        A.push({ id: 'pace-reg', severity: proj.registered_at_event < tg.registration_goal ? 'high' : 'ok', area: 'Goal pacing', title: `Registrations on pace for ${fmtInt(proj.registered_at_event)} vs goal ${fmtInt(tg.registration_goal)}`, evidence: `${fmtInt(T.registered)} registered as of ${snap.as_of}; last-14-day run rate ${round(proj.run_rate, 1)}/day; ${days} days to event; need ${fmtInt(Math.max(0, need))} more (${round(Math.max(0, need) / days, 1)}/day).`, kind: 'evidence+projection', action: need > 0 ? 'Shift budget to the lowest cost-per-registration campaigns and add a registration push.' : 'Hold pace; focus on confirmation quality.' });
+        A.push({ id: 'pace-reg', severity: proj.registered_at_event < tg.registration_goal ? 'high' : 'ok', area: 'Goal pacing', title: `Registrations on pace for ${fmtInt(proj.registered_at_event)} vs goal ${fmtInt(tg.registration_goal)}`, evidence: `${fmtInt(T.registered)} registered as of ${fmtDay(snap.as_of)}; last-14-day run rate ${round(proj.run_rate, 1)}/day; ${days} days to event; need ${fmtInt(Math.max(0, need))} more (${round(Math.max(0, need) / days, 1)}/day).`, kind: 'evidence+projection', action: need > 0 ? 'Shift budget to the lowest cost-per-registration campaigns and add a registration push.' : 'Hold pace; focus on confirmation quality.' });
         A.push({ id: 'pace-vis', severity: proj.visitors_at_event < tg.visitors_goal ? 'high' : 'ok', area: 'Goal pacing', title: `Projected verified visitors ${fmtInt(proj.visitors_at_event)} vs goal ${fmtInt(tg.visitors_goal)}`, evidence: `Projection = projected active confirmations ${fmtInt(proj.confirmed_at_event)} × assumed show rate ${pct(proj.show_rate_assumption)} + assumed walk-ins ${fmtInt(proj.walkins_assumption)}. The show rate and walk-ins are assumptions, not observed yet.`, kind: 'projection', action: 'Start the show-up engine (reminders, QR pass, waitlist auto-fill) 10 days before the event.' });
       } else {
         A.push({ id: 'goal-vis', severity: T.visitors < tg.visitors_goal ? 'high' : 'ok', area: 'Goal result', title: `${fmtInt(T.visitors)} verified external visitors vs goal ${fmtInt(tg.visitors_goal)} (${pct(ratio(T.visitors, tg.visitors_goal))})`, evidence: `${fmtInt(T.visitors_registered)} registered visitors + ${fmtInt(T.visitors_walkin)} walk-ins. Show rate of registrants ${pct(B.show_rate)}; of confirmed ${pct(B.show_rate_confirmed)}.`, kind: 'evidence', action: T.visitors < tg.visitors_goal ? 'No-shows are the largest leak after registration: run the show-up engine next edition.' : 'Goal met.' });
@@ -857,6 +909,8 @@ td:first-child{white-space:normal}
     };
   }
 
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDay(d) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}` : (d || ''); }
   function fmtInt(x) { return x === null || x === undefined || !isFinite(x) ? '—' : Math.round(x).toLocaleString('en-IN'); }
 
   /* safe arithmetic: numbers, + - * / ^ % ( ) and min/max/round/abs/sqrt */
@@ -909,7 +963,7 @@ td:first-child{white-space:normal}
     return [cols.join(',')].concat(M.T[table].map(r => cols.map(c => esc(r[c])).join(','))).join('\n');
   }
 
-  const API = { STAGES, SCHEMA, TABLE_LABEL, RULES, LEVERS, expandRaw, build, snapshot, series, weekly, windowStats, evaluate, diagnose, projection, simulate, query, catalog, calculate, parseCSV, importTable, toCSV, dayAdd, dayDiff, weekStart, pct, fmtInt, round, ratio };
+  const API = { STAGES, SCHEMA, TABLE_LABEL, RULES, LEVERS, expandRaw, build, snapshot, series, weekly, windowStats, evaluate, diagnose, projection, simulate, query, catalog, calculate, parseCSV, importTable, toCSV, dayAdd, dayDiff, weekStart, pct, fmtInt, fmtDay, round, ratio };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.GCEngine = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -929,6 +983,10 @@ const esc = v => String(v === null || v === undefined ? '' : v).replace(/[&<>"']
 const fi = x => E.fmtInt(x);
 const inr = x => (x === null || x === undefined || !isFinite(x) ? '—' : (x < 0 ? '−₹' : '₹') + Math.round(Math.abs(x)).toLocaleString('en-IN'));
 const pct = (x, d) => E.pct(x, d);
+const fd = d => E.fmtDay(d);
+const DOCK_MIN = 1280;
+let aiOn = null; // null = still checking, true/false once the copilot has probed the providers
+const wantDock = () => !!(S.settings.docked && innerWidth >= DOCK_MIN && aiOn !== false);
 const nowIso = () => new Date().toISOString();
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 
@@ -964,9 +1022,17 @@ function load() {
 function save(immediate) {
   clearTimeout(saveTimer);
   const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; setBadge('Saved in this browser'); } catch (e) { storageOk = false; setBadge('Not saved — browser storage unavailable or full. Use Export.', true); } };
-  if (immediate) go(); else { setBadge('Saving…'); saveTimer = setTimeout(go, 250); }
+  if (immediate) go(); else { setBadge('Saving…', false, true); saveTimer = setTimeout(go, 250); }
 }
-function setBadge(t, bad) { const b = $('#savebadge'); if (b) { b.textContent = t; b.className = 'chip ' + (bad ? 'accent' : 'hold'); } }
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+function setBadge(t, bad, busy) { const b = $('#savebadge'); if (b) { b.className = 'savest' + (bad ? ' bad' : ''); b.innerHTML = (busy ? '' : bad ? ICON_WARN : ICON_OK) + `<span>${esc(t)}</span>`; } }
+function setAi(p) {
+  aiOn = !!(p && p.id !== 'none');
+  const b = $('#aistat'); if (b) { b.className = 'aistat ' + (aiOn ? 'on' : 'off'); b.innerHTML = `<i class="dot" aria-hidden="true"></i><span>${aiOn ? 'AI connected' : 'AI not connected'}<small>${aiOn ? 'Click to ask a question' : 'Click to add a key'}</small></span>`; }
+  syncDock();
+}
+function syncDock() { const a = $('#app'); if (a) a.classList.toggle('copilot-docked', wantDock()); }
 function log(what, by) { S.log.unshift({ at: nowIso(), by: by || 'You', what }); S.log = S.log.slice(0, 300); }
 function rebuild() { M = E.build(RAW, S.overlay); recompute(); }
 function recompute() { SNAP = E.snapshot(M, S.settings.asof); }
@@ -1004,7 +1070,7 @@ Object.assign(App, {
     log(`Campaign ${campName(id)}: ${ch.join(', ') || 'no change'}`, by); rebuild(); save(); render(); return M.camp[id];
   },
   setAsof(d) { const b = bounds(); if (d < b.min) d = b.min; if (d > b.max) d = b.max; S.settings.asof = d; recompute(); save(); render(); },
-  render: () => render(), save: () => save(), toast, esc, inr, fi, pct, go: v => { location.hash = v; }
+  render: () => render(), save: () => save(), toast, esc, inr, fi, pct, fd, aiStatus: setAi, go: v => { location.hash = v; }
 });
 
 /* ---------- charts ---------- */
@@ -1013,7 +1079,8 @@ function chart(fig, draw) { const svg = document.createElementNS('http://www.w3.
 function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
 function lineChart(fig, cfg) {
   chart(fig, (W, H) => {
-    const pad = { l: 46, r: 12, t: 10, b: 26 }, w = W - pad.l - pad.r, h = H - pad.t - pad.b, n = cfg.x.length;
+    const ends = cfg.endLabels && W >= 380;
+    const pad = { l: 46, r: ends ? 104 : 12, t: 10, b: 26 }, w = W - pad.l - pad.r, h = H - pad.t - pad.b, n = cfg.x.length;
     const max = niceMax(Math.max(1, ...cfg.series.flatMap(s => s.values.filter(v => v !== null)), ...(cfg.steps || []).flatMap(s => s.values.filter(v => v !== null))));
     const X = i => pad.l + (n <= 1 ? 0 : i / (n - 1) * w), Y = v => pad.t + h - v / max * h;
     let o = '';
@@ -1021,8 +1088,18 @@ function lineChart(fig, cfg) {
     let lastM = '';
     cfg.x.forEach((d, i) => { const m = d.slice(0, 7); if (m !== lastM && d.slice(8) <= '07') { lastM = m; const x = X(i); o += `<text x="${x}" y="${H - 6}" font-size="11" fill="var(--muted)">${new Date(d + 'T00:00:00Z').toLocaleString('en-IN', { month: 'short', timeZone: 'UTC' })}</text><line x1="${x}" x2="${x}" y1="${pad.t + h}" y2="${pad.t + h + 4}" stroke="var(--line)"/>`; } });
     (cfg.bands || []).forEach(b => { const a = cfg.x.indexOf(b.from), z = cfg.x.indexOf(b.to); if (a >= 0) o += `<rect x="${X(a)}" y="${pad.t}" width="${Math.max(2, X(z >= 0 ? z : n - 1) - X(a))}" height="${h}" fill="var(--accent-soft)" opacity=".8"/><text x="${X(a) + 4}" y="${pad.t + 12}" font-size="11" fill="var(--accent-ink)">${esc(b.label)}</text>`; });
-    (cfg.steps || []).forEach(s => { let p = ''; s.values.forEach((v, i) => { if (v === null) return; p += (p ? 'L' : 'M') + X(i) + ',' + Y(v); }); if (p) o += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="5 4"/>`; const li = s.values.length - 1; if (s.values[li] !== null && w > 360) o += `<text x="${X(li) - 4}" y="${Y(s.values[li]) - 5}" font-size="11" text-anchor="end" fill="${s.color}">${esc(s.label)}</text>`; });
-    cfg.series.forEach(s => { let p = ''; s.values.forEach((v, i) => { if (v === null) return; p += (p ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); }); o += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.2}" stroke-linejoin="round"/>`; });
+    const labels = [];
+    const lastOf = vals => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return i; return -1; };
+    (cfg.steps || []).forEach(s => { let p = ''; s.values.forEach((v, i) => { if (v === null) return; p += (p ? 'L' : 'M') + X(i) + ',' + Y(v); }); if (p) o += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".85"/>`; const li = lastOf(s.values); if (li >= 0 && s.label) labels.push({ y: Y(s.values[li]), x: X(li), text: s.label, color: s.color, goal: true }); });
+    cfg.series.forEach(s => { let p = ''; s.values.forEach((v, i) => { if (v === null) return; p += (p ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); }); o += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.2}" stroke-linejoin="round"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>`; const li = lastOf(s.values); if (li >= 0 && s.label) labels.push({ y: Y(s.values[li]), x: X(li), text: s.label, color: s.color }); });
+    if (ends && labels.length) {
+      // Right-gutter labels, nudged apart so none overlap (min 13px between baselines).
+      labels.sort((a, b) => a.y - b.y); const gap = 13;
+      labels.forEach((l, i) => { l.ly = Math.max(pad.t + 8, i ? labels[i - 1].ly + gap : l.y); });
+      for (let i = labels.length - 1; i >= 0; i--) { const lim = i === labels.length - 1 ? pad.t + h + 4 : labels[i + 1].ly - gap; if (labels[i].ly > lim) labels[i].ly = lim; }
+      const lx = W - pad.r + 8;
+      labels.forEach(l => { o += `<line x1="${l.x + 2}" x2="${lx - 2}" y1="${l.y}" y2="${l.ly - 4}" stroke="${l.color}" stroke-width="1" opacity=".35"/><text x="${lx}" y="${l.ly}" font-size="11" font-weight="${l.goal ? 400 : 700}" fill="${l.color}"${l.goal ? ' opacity=".8"' : ''}>${esc(l.text)}</text>`; });
+    }
     o += `<line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${pad.t + h}" stroke="var(--line)"/>`;
     return o;
   });
@@ -1047,10 +1124,10 @@ const ICONS = {
 const SHORT = { overview: 'Overview', campaigns: 'Campaigns', diagnose: 'Diagnose', plan: 'Plan', execute: 'Tasks', data: 'Data' };
 const LABEL = { overview: 'Overview', campaigns: 'Campaigns', diagnose: 'Diagnose', plan: 'Plan & decide', execute: 'Tasks', data: 'Data' };
 function shell() {
-  document.body.innerHTML = `<div class="app ${S.settings.docked && innerWidth >= 1600 ? 'copilot-docked' : ''}" id="app">
+  document.body.innerHTML = `<div class="app ${wantDock() ? 'copilot-docked' : ''}" id="app">
   <aside class="rail"><div class="brand">CampusFest<br><span>Growth Center</span></div><div class="brand-sub">Attendee growth · command center</div>
   <nav class="nav">${VIEWS.map(v => `<a href="#${v}" data-v="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[v]}</svg><span class="nl" data-short="${SHORT[v]}">${LABEL[v]}</span></a>`).join('')}</nav>
-  <div class="rail-foot"><span id="savebadge" class="chip hold">Loading…</span><button class="btn ghost small" data-act="settings">AI &amp; settings</button><span>Data: CampusFest 2025 (fictional, synthetic). Built by Snehal Pal.</span></div></aside>
+  <div class="rail-foot"><button type="button" class="aistat" id="aistat" data-act="copilot"><i class="dot" aria-hidden="true"></i><span>Checking AI…<small>Looking for a model</small></span></button><span id="savebadge" class="savest">Loading…</span><div class="row" style="flex-wrap:nowrap"><button class="btn ghost small" style="flex:1" data-act="settings">AI &amp; settings</button><button class="qbtn" data-act="tour" aria-label="Reviewer quick-start" title="Quick-start: 4 steps">?</button></div><span>Data: CampusFest 2025 (fictional, synthetic). Built by Snehal Pal.</span></div></aside>
   <div class="main"><div class="asof" id="asofbar"></div><main class="view" id="view"></main></div>
   <aside class="copilot" id="copilot" aria-label="AI Growth Analyst"></aside></div>
   <button class="btn accent fab" data-act="copilot" aria-label="Ask the AI analyst"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fab-l">Ask the AI analyst</span><span class="fab-s">Ask AI</span></button>`;
@@ -1060,13 +1137,21 @@ function asofBar() {
   const b = bounds(), d = S.settings.asof, tg = SNAP.target;
   const total = E.dayDiff(b.min, b.max), pos = E.dayDiff(b.min, d);
   const quick = [['2025-02-28', 'End Feb'], ['2025-03-14', '14 Mar'], ['2025-03-15', 'Plan revised'], ['2025-04-11', 'Event eve'], ['2025-04-13', 'Event end'], [b.max, 'Final']];
-  $('#asofbar').innerHTML = `<div class="date"><label for="asofd">As of (end of day, IST)</label><input type="date" id="asofd" min="${b.min}" max="${b.max}" value="${d}"></div>
+  const ph = SNAP.phase, phTxt = ph === 'pre-event' ? SNAP.days_to_event + ' days to event' : ph === 'event' ? 'Event live' : 'Post-event';
+  $('#asofbar').innerHTML = `<div class="date"><label for="asofd" class="sr">As of (end of day, IST)</label><span class="datebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="muted" style="font-weight:600">As of</span> ${fd(d)}</span><input type="date" id="asofd" min="${b.min}" max="${b.max}" value="${d}" aria-label="As-of date (end of day, IST): ${fd(d)}"></span></div>
   <input type="range" id="asofr" min="0" max="${total}" value="${pos}" aria-label="As-of date slider">
-  <div class="chips quick">${quick.map(([q, l]) => `<button class="chip ${q === d ? 'on' : ''}" data-asof="${q}">${l}</button>`).join('')}</div>
+  <div class="seg quick" role="group" aria-label="Jump to a key date">${quick.map(([q, l]) => `<button class="chip ${q === d ? 'on' : ''}" data-asof="${q}" ${q === d ? 'aria-pressed="true"' : 'aria-pressed="false"'} title="${fd(q)}">${l}</button>`).join('')}</div>
   <span class="spacer"></span>
-  <span class="ctx"><span class="chip ${SNAP.phase === 'pre-event' ? 'warn' : SNAP.phase === 'event' ? 'accent' : 'hold'}">${SNAP.phase === 'pre-event' ? SNAP.days_to_event + ' days to event' : SNAP.phase === 'event' ? 'Event live' : 'Post-event'}</span>
-  <span class="chip">${tg ? 'Targets: ' + esc(tg.version) : 'No targets in force yet'}</span></span>`;
+  <span class="ctx"><span class="status ${ph === 'pre-event' ? 'pre' : ph === 'event' ? 'live' : ''}" role="status" title="${tg ? 'Targets in force: ' + esc(tg.version) : 'No targets in force yet'}"><i></i><b>${phTxt}</b></span></span>`;
 }
+const TOUR = [
+  ['Time-travel to <b>14 Mar 2025</b>', 'Every number replays as it stood that day.', 'asof', 'Go to 14 Mar'],
+  ['Open <b>Diagnose</b> and turn an alert into a task', 'Each alert has evidence and a “Create task” button.', 'diagnose', 'Diagnose → task'],
+  ['Load a <b>Plan</b> preset', 'Try “Bengaluru 2027 plan” and see projected visitors.', 'plan', 'Plan preset'],
+  ['Ask the <b>AI analyst</b>', 'It answers from live data and shows its tool calls.', 'ai', 'Ask the AI']
+];
+const tourList = () => `<ol>${TOUR.map(t => `<li>${t[0]}. <span class="muted">${t[1]}</span> <button class="linkbtn" data-tour="${t[2]}">Go</button></li>`).join('')}</ol>`;
+function tourBanner() { return S.settings.tourDismissed ? '' : `<section class="tour" aria-label="Reviewer quick-start"><h3>Quick-start</h3><ol>${TOUR.map(t => `<li><button class="linkbtn" data-tour="${t[2]}">${t[3]}</button></li>`).join('')}</ol><button class="x" data-act="tour-hide" aria-label="Dismiss quick-start" title="Dismiss">✕</button></section>`; }
 
 /* ---------- views ---------- */
 function render() {
@@ -1095,11 +1180,34 @@ function headline() {
 }
 function kpi(label, val, goal, prev, opt) {
   opt = opt || {};
-  const att = goal ? val / goal : null; const d = prev !== null && prev !== undefined ? val - prev : null;
+  const att = goal ? val / goal : opt.ratio != null ? opt.ratio : null;
+  // Week-on-week change is only shown while the campaign is running and something actually moved.
+  const d = prev !== null && prev !== undefined && SNAP.phase !== 'post-event' ? val - prev : null;
   return `<div class="kpi ${opt.hero ? 'hero' : ''}"><div class="l">${label}</div><div class="v">${opt.money ? inr(val) : fi(val)}</div>
   <div class="t">${goal ? `${opt.goalLabel || 'Goal'} ${opt.money ? inr(goal) : fi(goal)} · ${pct(att, 0)}` : (opt.sub || '&nbsp;')}</div>
-  ${goal ? `<div class="bar"><i style="width:${Math.min(100, (att || 0) * 100)}%"></i></div>` : ''}
-  <div class="t">${d === null ? '' : `${d === 0 ? 'No change' : `<span class="delta ${opt.money ? '' : d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${opt.money ? inr(d) : fi(d)}</span>`} vs 7 days earlier`}</div></div>`;
+  ${att !== null ? `<div class="bar"><i style="width:${Math.min(100, Math.max(0, att) * 100)}%"></i></div>` : ''}
+  ${opt.foot ? `<div class="t">${opt.foot}</div>` : ''}
+  ${d ? `<div class="t"><span class="delta ${opt.money ? '' : d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${opt.money ? inr(d) : fi(d)}</span> this week</div>` : ''}</div>`;
+}
+/* Three one-line actions for the Overview, taken from the same rules as Diagnose. */
+function nextActions(s) {
+  const pre = s.phase === 'pre-event', key = pre ? 'cpr' : 'cpv', unit = pre ? 'registration' : 'visitor';
+  const V = E.evaluate(M, s), byId = Object.fromEntries(s.campaigns.map(c => [c.campaign_id, c]));
+  const rank = { Cut: 0, Scale: 1, Fix: 2 };
+  const picks = V.filter(v => rank[v.verdict] !== undefined)
+    .sort((a, b) => rank[a.verdict] - rank[b.verdict] || (a.verdict === 'Scale' ? (a.signals.efficiency_vs_blended || 9) - (b.signals.efficiency_vs_blended || 9) : (b.signals.efficiency_vs_blended || 0) - (a.signals.efficiency_vs_blended || 0)))
+    .slice(0, 3).map(v => {
+      const c = byId[v.campaign_id], eff = c && c[key];
+      const what = v.verdict === 'Fix' ? (v.reasons.find(r => !/^Cost per/.test(r)) || v.reasons[0] || '') : eff ? `₹${fi(eff)} per ${unit} vs ₹${fi(s.blended[key])} blended` : (v.reasons[0] || '');
+      return { cls: v.verdict, html: `${v.verdict} <b>${esc(v.campaign_name)}</b>`, sub: esc(what), act: `data-act="task-from-verdict" data-id="${esc(v.campaign_id)}"` };
+    });
+  if (picks.length < 3) {
+    const al = E.diagnose(M, s, App.opts()).alerts.filter(a => a.action && a.severity !== 'ok' && a.severity !== 'info' && !picks.some(p => a.campaign_id && p.act.includes(`"${a.campaign_id}"`)));
+    al.slice(0, 3 - picks.length).forEach(a => picks.push({ cls: 'Hold', html: esc(a.action), sub: esc(a.title), act: `data-act="task-from-alert" data-id="${esc(a.id)}"` }));
+  }
+  if (!picks.length) return '';
+  return `<div class="h-row"><h2>Next actions</h2><span class="note">From the Scale · Hold · Fix · Cut rules as of ${fd(s.as_of)} · <a href="#diagnose">why →</a></span></div>
+  <div class="nexts">${picks.map(p => `<div class="next ${p.cls}"><div class="nt">${p.html}</div><div class="ne">${p.sub}</div><button class="btn ghost small" ${p.act}>Create task</button></div>`).join('')}</div>`;
 }
 function vOverview(el) {
   const s = SNAP, T = s.totals, tg = s.target || {}, h = headline();
@@ -1107,35 +1215,44 @@ function vOverview(el) {
   const dg = E.diagnose(M, s, App.opts());
   const top = dg.alerts.filter(a => a.severity === 'high' || a.severity === 'medium').slice(0, 4);
   const outKey = s.phase === 'pre-event' ? 'registered' : 'visitors';
-  el.innerHTML = `<h1 class="find">${esc(h.h)}</h1><p class="lede">${esc(h.sub)}</p>
+  const pre = s.phase === 'pre-event';
+  el.innerHTML = `${tourBanner()}<h1 class="find">${esc(h.h)}</h1><p class="lede">${esc(h.sub)}</p>
   <div class="kpis">
    ${kpi('Identified external people', T.identified, tg.identified_goal, prev.identified)}
    ${kpi('Registered people', T.registered, tg.registration_goal, prev.registered)}
-   ${kpi('Active confirmations', T.confirmed, null, prev.confirmed, { sub: `${fi(T.cancelled)} cancelled · ${fi(T.waitlisted)} waitlisted` })}
+   ${kpi('Active confirmations', T.confirmed, null, prev.confirmed, { ratio: T.registered ? T.confirmed / T.registered : null, sub: `${pct(T.registered ? T.confirmed / T.registered : null, 0)} of registered`, foot: `${fi(T.cancelled)} cancelled · ${fi(T.waitlisted)} waitlisted` })}
    ${kpi('Verified visitors', T.visitors, tg.visitors_goal, prev.visitors, { hero: true })}
-   ${kpi('Marketing spend', T.spend, tg.budget, prev.spend, { money: true, goalLabel: 'Budget' })}
-   ${kpi(s.phase === 'pre-event' ? 'Cost per registration' : 'Cost per visitor', Math.round(s.phase === 'pre-event' ? s.blended.cpr || 0 : s.blended.cpv || 0), null, null, { money: true, sub: s.phase === 'pre-event' ? 'Blended, net spend' : `2025 blended · registration ${inr(s.blended.cpr)}` })}
+   ${kpi('Marketing spend', T.spend, tg.budget, prev.spend, { money: true, goalLabel: 'Budget', foot: pre ? `<b>${inr(s.blended.cpr)}</b> per registration` : `<b>${inr(s.blended.cpv)}</b> per visitor · ${inr(s.blended.cpr)} per registration` })}
   </div>
+  ${nextActions(s)}
   <div class="grid2"><div class="card plain"><h3>Cumulative funnel against goals</h3>
-   <div class="legend"><span><i style="background:var(--c3)"></i>Identified</span><span><i style="background:var(--c1)"></i>Registered</span><span><i style="background:var(--c2)"></i>Verified visitors</span><span><i class="dash" style="color:var(--muted)"></i>Goals in force each day</span></div>
+   <div class="legend"><span><i class="dash" style="color:var(--c3)"></i>Identified</span><span><i style="background:var(--c1)"></i>Registered</span><span><i style="background:var(--c2)"></i>Verified visitors</span><span><i class="dot" style="color:var(--muted)"></i>Goals in force each day</span></div>
    <div class="fig" id="f-cum"></div><p class="note">Goals step up on 15 Mar 2025 when the revised plan took effect. Event: 12–13 Apr 2025 (shaded).</p></div>
-   <div class="card plain"><h3>Funnel as of ${esc(s.as_of)}</h3><div class="funnel" id="funnel"></div>
+   <div class="card plain"><h3>Funnel as of ${fd(s.as_of)}</h3><div class="funnel" id="funnel"></div>
    <p class="note mt">Anonymous platform counts cannot be converted into people, so they sit above the line. Verified visitors include walk-ins; “of confirmed” uses registered visitors only.</p></div></div>
   <div class="grid2e mt"><div><h2>Where the money went vs what it produced</h2><div class="legend"><span><i style="background:var(--c3)"></i>Share of spend</span><span><i style="background:var(--c2)"></i>Share of ${s.phase === 'pre-event' ? 'registrations' : 'verified visitors'}</span></div><div id="shares"></div></div>
   <div><h2>Needs attention</h2><div class="alerts">${top.map(alertHtml).join('') || '<div class="empty">Nothing urgent on this date.</div>'}</div><p class="note mt"><a href="#diagnose">All diagnostics →</a></p></div></div>`;
   // cumulative chart
   const ser = E.series(M, s.as_of);
   const tv = ser.days.map(d => { let t = null; M.T.targets.forEach(r => { if (r.effective_at <= d + 'T23:59:59') t = r; }); return t; });
-  lineChart($('#f-cum'), { x: ser.days, series: [{ values: ser.cum.identified, color: 'var(--c3)' }, { values: ser.cum.registered, color: 'var(--c1)' }, { values: ser.cum.visitors, color: 'var(--c2)', width: 3 }],
+  lineChart($('#f-cum'), { x: ser.days, endLabels: true, series: [{ values: ser.cum.identified, color: 'var(--c3)', dash: '7 4', label: 'Identified' }, { values: ser.cum.registered, color: 'var(--c1)', width: 2.6, label: 'Registered' }, { values: ser.cum.visitors, color: 'var(--c2)', width: 3, label: 'Visitors' }],
     steps: [{ values: tv.map(t => t ? t.identified_external_people_goal : null), color: 'var(--c3)', label: 'Identified goal' }, { values: tv.map(t => t ? t.registration_goal : null), color: 'var(--c1)', label: 'Registration goal' }, { values: tv.map(t => t ? t.unique_external_visitors_goal : null), color: 'var(--c2)', label: 'Visitor goal' }],
     bands: s.as_of >= s.event_start ? [{ from: s.event_start, to: s.as_of < s.event_end ? s.as_of : s.event_end, label: 'Event' }] : [] });
   // funnel
   const anon = [['Reported reach', T.reach_reported, 'platform-reported, not unique'], ['Landing sessions', T.sessions, 'anonymous, incl. repeats'], ['Form starts', T.registration_starts_anonymous, 'anonymous events']];
   const ppl = [['Identified', T.identified, `${fi(T.identified_walkin)} walk-ins`], ['Registered', T.registered, ''], ['Active confirmed', T.confirmed, ''], ['Verified visitors', T.visitors, '']];
   const base = Math.max(1, T.identified);
+  // Leaks use the same definitions as the Diagnose bottleneck alert.
+  const leaks = [
+    [T.identified_campaign - T.registered, 'never registered', 'campaign-identified'],
+    [T.registered - T.confirmed, 'dropped before confirming', `${fi(T.cancelled)} cancelled, ${fi(T.waitlisted)} waitlisted`],
+    [pre ? 0 : T.confirmed - T.visitors_registered, 'confirmed but didn’t come', 'no verified admission']
+  ];
+  const shade = ['40%', '60%', '80%', '100%'];
   $('#funnel').innerHTML = anon.map(x => `<div class="frow anon"><div class="lab">${x[0]}<span>${x[2]}</span></div><div class="num">${fi(x[1])}</div></div>`).join('') +
     '<div class="note" style="border-top:1px solid var(--line);padding-top:6px">Identified people (bars scaled to identified)</div>' +
-    ppl.map((x, i) => { const conv = i > 0 && ppl[i - 1][1] ? x[1] / ppl[i - 1][1] : null; const sub = i === 0 ? x[2] : i === 3 ? (T.confirmed ? pct(T.visitors_registered / T.confirmed, 0) + ' of confirmed' : '') : pct(conv, 0) + ' of prior'; return `<div class="frow ${i === 3 ? 'vis' : ''}"><div class="lab">${x[0]}</div><div class="track"><i style="width:${Math.min(100, x[1] / base * 100)}%"></i></div><div class="num">${fi(x[1])}<span class="conv">${sub}</span></div></div>`; }).join('');
+    ppl.map((x, i) => { const conv = i > 0 && ppl[i - 1][1] ? x[1] / ppl[i - 1][1] : null; const sub = i === 0 ? x[2] : i === 3 ? (T.confirmed ? pct(T.visitors_registered / T.confirmed, 0) + ' of confirmed' : '') : pct(conv, 0) + ' of prior'; const lk = i > 0 ? leaks[i - 1] : null;
+      return `${lk && lk[0] > 0 ? `<div class="leak">−${fi(lk[0])} ${lk[1]} <span>· ${lk[2]}</span></div>` : ''}<div class="frow st" style="--sh:${shade[i]}"><div class="lab">${x[0]}</div><div class="track"><i style="width:${Math.min(100, x[1] / base * 100)}%"></i></div><div class="num">${fi(x[1])}<span class="conv">${sub}</span></div></div>`; }).join('');
   // shares
   const tot = T.spend || 1, out = s.phase === 'pre-event' ? T.registered : T.visitors;
   $('#shares').innerHTML = s.campaigns.map(c => { const a = c.spend / tot, b = out ? c[outKey] / out : 0; return `<div class="frow" style="grid-template-columns:130px minmax(0,1fr) 92px"><div class="lab">${esc(c.campaign_name)}</div><div><div class="track" style="height:11px;margin-bottom:3px"><i style="width:${a * 100}%;background:var(--c3)"></i></div><div class="track" style="height:11px"><i style="width:${b * 100}%;background:var(--c2)"></i></div></div><div class="num">${pct(a, 0)} → ${pct(b, 0)}</div></div>`; }).join('') + (s.unattributed && s.unattributed.visitors && s.phase !== 'pre-event' ? `<p class="note">${fi(s.unattributed.visitors)} walk-in visitors (${pct(s.unattributed.visitors / out, 0)}) have no campaign.</p>` : '');
@@ -1167,7 +1284,7 @@ function campaignDetail(el, id, v) {
   const cm = M.camp[id]; const tasks = S.tasks.filter(t => t.campaign_id === id);
   const wk = E.weekly(M, SNAP.as_of, 'cpr', id) || [];
   el.innerHTML = `<div class="detail"><div class="row"><h2 style="margin:0">${esc(c.campaign_name)}</h2><span class="verdict ${esc((v || {}).verdict || 'Hold').split(' ')[0]}">${esc((v || {}).verdict || '—')}</span><span class="spacer"></span><button class="btn ghost small" data-act="ask-campaign" data-id="${esc(id)}">Ask the AI analyst</button><button class="btn ghost small" data-act="close-detail">Close</button></div>
-  <p class="note">${esc(cm.channel || '')} · Owner ${esc(ownerName(cm.owner_id))} · Planned ${esc((cm.planned_start_at || '').slice(0, 10))} → ${esc((cm.planned_end_at || '').slice(0, 10))}<br>Audience: ${esc(cm.target_audience || '—')}<br>Objective: ${esc(cm.objective || '—')}</p>
+  <p class="note">${esc(cm.channel || '')} · Owner ${esc(ownerName(cm.owner_id))} · Planned ${fd((cm.planned_start_at || '').slice(0, 10))} → ${fd((cm.planned_end_at || '').slice(0, 10))}<br>Audience: ${esc(cm.target_audience || '—')}<br>Objective: ${esc(cm.objective || '—')}</p>
   <div class="grid2e"><div><h3>Why this verdict</h3><ul>${((v || {}).reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
   <h3 class="mt">Weekly registrations and spend</h3><div class="legend"><span><i style="background:var(--c1)"></i>Registrations</span></div><div class="fig short" id="f-wr"></div><div class="legend"><span><i style="background:var(--c3)"></i>Net spend (₹, by posting date)</span></div><div class="fig short" id="f-ws"></div></div>
   <div><h3>Funnel & unit economics</h3><table><tbody>
@@ -1194,7 +1311,7 @@ function vDiagnose(el) {
   const w0 = E.windowStats(M, ui.cmpFrom, ui.cmpTo);
   const wks = E.weekly(M, s.as_of, 'cpr') || [];
   const cprGrid = s.campaigns.map(c => ({ c, w: E.weekly(M, s.as_of, 'cpr', c.campaign_id) }));
-  el.innerHTML = `<h1 class="find">Diagnosis as of ${esc(s.as_of)}</h1><p class="lede">Alerts are generated from the data on this date only. “Evidence” means observed in the records; “Projection” uses stated assumptions (show rate ${pct(S.settings.showRate, 0)}, walk-ins ${fi(S.settings.walkins)}).</p>
+  el.innerHTML = `<h1 class="find">Diagnosis as of ${fd(s.as_of)}</h1><p class="lede">Alerts are generated from the data on this date only. “Evidence” means observed in the records; “Projection” uses stated assumptions (show rate ${pct(S.settings.showRate, 0)}, walk-ins ${fi(S.settings.walkins)}).</p>
   <div class="alerts">${dg.alerts.map(alertHtml).join('')}</div>
   <h2>Stage health by campaign</h2><p class="note">Green = at least 10% better than blended, red = at least 10% worse. *Only people identified ≥14 days before the as-of date (every 2025 registration happened within 14 days of first contact).</p>
   <div class="scroll"><table><thead><tr><th>Campaign</th>${metrics.map(m => `<th class="n">${m[1]}</th>`).join('')}<th>Verdict</th></tr></thead><tbody>
@@ -1219,7 +1336,7 @@ function vPlan(el) {
   const V = E.evaluate(M, s); const groups = { Scale: [], Hold: [], Fix: [], Cut: [], 'Too early': [] }; V.forEach(v => groups[v.verdict].push(v));
   const budget = tg.budget || 0;
   el.innerHTML = `<h1 class="find">Plan the next allocation: ${fi(r.totals.visitors_with_levers)} projected verified visitors at ${inr(r.totals.cost_per_visitor)} each</h1>
-  <p class="lede">Each campaign's ${esc(r.basis)} as of ${esc(s.as_of)} are scaled by (new spend ÷ old spend)<sup>β</sup> with β = ${P.beta} for diminishing returns, then the levers you switch on are added with a ${pct(P.haircut, 0)} overlap haircut. Inputs are assumptions; the rates are evidence.</p>
+  <p class="lede">Each campaign's ${esc(r.basis)} as of ${fd(s.as_of)} are scaled by (new spend ÷ old spend)<sup>β</sup> with β = ${P.beta} for diminishing returns, then the levers you switch on are added with a ${pct(P.haircut, 0)} overlap haircut. Inputs are assumptions; the rates are evidence.</p>
   <div class="row"><button class="btn ghost small" data-act="preset" data-p="actual">Preset: repeat 2025 spend</button><button class="btn ghost small" data-act="preset" data-p="deck">Preset: Bengaluru 2027 plan (deck)</button><button class="btn ghost small" data-act="preset" data-p="nolevers">Levers off</button></div>
   <div class="sim mt"><div><h3>Spend by campaign (₹)</h3>${s.campaigns.map(c => `<div class="simrow"><label for="al-${esc(c.campaign_id)}">${esc(c.campaign_name)} <span class="note">· basis ${inr(c.spend)}</span></label><input id="al-${esc(c.campaign_id)}" type="number" min="0" step="1000" data-alloc="${esc(c.campaign_id)}" value="${P.alloc[c.campaign_id] != null ? P.alloc[c.campaign_id] : Math.round(c.spend)}"></div>`).join('')}
    <div class="simrow"><label for="prog">Programme costs (engine, rewards, reserve)</label><input id="prog" type="number" min="0" step="1000" data-plan="program" value="${P.program}"></div>
@@ -1233,7 +1350,7 @@ function vPlan(el) {
    <div class="scroll mt"><table class="stack"><thead><tr><th>Campaign</th><th class="n">Spend</th><th class="n">Visitors</th><th class="n">₹/visitor</th></tr></thead><tbody>${r.rows.map(x => `<tr><td>${esc(x.campaign_name)}</td><td class="n">${inr(x.spend_plan)}</td><td class="n">${fi(x.visitors)}</td><td class="n">${inr(x.cost_per_visitor)}</td></tr>`).join('')}</tbody></table></div>
    <h3 class="mt">Lever contributions (before haircut)</h3><table><tbody>${Object.entries(r.lever_visitors_gross).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">+${fi(v)}</td></tr>`).join('') || '<tr><td class="muted">No levers on</td></tr>'}</tbody></table>
    <div class="row mt"><button class="btn" data-act="apply-plan">Save as planned budgets</button><button class="btn ghost" data-act="ask-plan">Ask the AI analyst to review</button></div></div></div>
-  <h2>Scale · Hold · Fix · Cut — rules applied on ${esc(s.as_of)}</h2>
+  <h2>Scale · Hold · Fix · Cut — rules applied on ${fd(s.as_of)}</h2>
   <p class="note">Pre-event: judged on cost per registration vs blended (scale ≤ ${E.RULES.scaleCpr}×, cut ≥ ${E.RULES.cutCpr}×, or last-14-day cost ≥ ${E.RULES.cutTrailingCpr}×), plus quality flags (cancellations ≥ ${pct(E.RULES.cancelWarn, 0)}, opt-outs ≥ ${pct(E.RULES.optoutWarn, 0)}, registrations down ≥ ${pct(-E.RULES.trendDrop, 0)} in 14 days). Post-event: cost per verified visitor and show rate. Minimum evidence: ₹${fi(E.RULES.minSpend)} spend and ${E.RULES.minRegs} registrations.</p>
   <div class="board-wrap"><div class="board" style="grid-template-columns:repeat(4,minmax(200px,1fr))">${['Scale', 'Hold', 'Fix', 'Cut'].map(g => `<div class="col"><h3><span>${g}</span><span class="muted">${groups[g].length}</span></h3>${groups[g].map(v => `<div class="task"><div class="tt">${esc(v.campaign_name)}</div><div class="why">${esc(v.reasons[0] || '')}</div><div class="acts"><button class="btn ghost small" data-act="task-from-verdict" data-id="${esc(v.campaign_id)}">Create task</button></div></div>`).join('')}</div>`).join('')}</div></div>
   ${groups['Too early'].length ? `<p class="note">Too early to judge: ${groups['Too early'].map(v => esc(v.campaign_name)).join(', ')}.</p>` : ''}`;
@@ -1241,7 +1358,7 @@ function vPlan(el) {
 
 function taskHtml(t) {
   const over = t.due && t.status !== 'done' && t.due < S.settings.asof;
-  return `<div class="task" data-task="${esc(t.id)}"><div class="tt">${esc(t.title)}</div><div class="meta"><span class="chip">${esc(t.id)}</span><span class="chip ${t.priority === 'P1' ? 'accent' : 'hold'}">${esc(t.priority)}</span>${t.campaign_id ? `<span class="chip">${esc(campName(t.campaign_id))}</span>` : ''}<span class="chip">${esc(ownerName(t.owner_id))}</span>${t.due ? `<span class="chip ${over ? 'accent' : ''}">${over ? 'Overdue · ' : 'Due '}${esc(t.due)}</span>` : ''}${t.source === 'copilot' ? '<span class="chip warn">From AI (confirmed)</span>' : t.source === 'insight' ? '<span class="chip warn">From insight</span>' : ''}</div>
+  return `<div class="task" data-task="${esc(t.id)}"><div class="tt">${esc(t.title)}</div><div class="meta"><span class="chip">${esc(t.id)}</span><span class="chip ${t.priority === 'P1' ? 'accent' : 'hold'}">${esc(t.priority)}</span>${t.campaign_id ? `<span class="chip">${esc(campName(t.campaign_id))}</span>` : ''}<span class="chip">${esc(ownerName(t.owner_id))}</span>${t.due ? `<span class="chip ${over ? 'accent' : ''}">${over ? 'Overdue · ' : 'Due '}${fd(t.due)}</span>` : ''}${t.source === 'copilot' ? '<span class="chip warn">From AI (confirmed)</span>' : t.source === 'insight' ? '<span class="chip warn">From insight</span>' : ''}</div>
   ${t.rationale ? `<div class="why">${esc(t.rationale)}</div>` : ''}${t.metric ? `<div class="why">Metric: ${esc(t.metric)}</div>` : ''}${t.notes && t.notes.length ? `<div class="why">${t.notes.map(n => '• ' + esc(n.text)).join('<br>')}</div>` : ''}
   <div class="acts"><select aria-label="Status for ${esc(t.id)}" data-task-status="${esc(t.id)}">${STATUS.map(([k, l]) => `<option value="${k}" ${t.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn ghost small" data-act="edit-task" data-id="${esc(t.id)}">Edit</button><button class="btn ghost small" data-act="del-task" data-id="${esc(t.id)}">Delete</button></div></div>`;
 }
@@ -1249,7 +1366,7 @@ function vExecute(el) {
   const f = ui.taskFilter; const list = S.tasks.filter(t => (!f.owner || t.owner_id === f.owner) && (!f.campaign || t.campaign_id === f.campaign));
   const over = S.tasks.filter(t => t.due && t.status !== 'done' && t.due < S.settings.asof).length;
   const sample = S.tasks.some(t => t.source === 'sample');
-  el.innerHTML = `<h1 class="find">${S.tasks.filter(t => t.status !== 'done').length} open actions, ${over} overdue as of ${esc(S.settings.asof)}</h1>
+  el.innerHTML = `<h1 class="find">${S.tasks.filter(t => t.status !== 'done').length} open actions, ${over} overdue as of ${fd(S.settings.asof)}</h1>
   <p class="lede">Tasks link insights to owners and deadlines. Overdue is judged against the as-of date, so you can replay the campaign.${sample ? ' The tasks marked T-001…T-008 are sample tasks seeded for the demo.' : ''}</p>
   <div class="row"><button class="btn" data-act="new-task">New task</button><div class="field"><label for="ff-o">Owner</label><select id="ff-o" data-filter="owner"><option value="">All</option>${Object.entries(owners()).map(([k, n]) => `<option value="${esc(k)}" ${f.owner === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div class="field"><label for="ff-c">Campaign</label><select id="ff-c" data-filter="campaign"><option value="">All</option>${M.T.campaigns.map(c => `<option value="${esc(c.campaign_id)}" ${f.campaign === c.campaign_id ? 'selected' : ''}>${esc(c.campaign_name)}</option>`).join('')}</select></div></div>
   <div class="board-wrap mt"><div class="board">${STATUS.map(([k, l]) => { const ts = list.filter(t => t.status === k).sort((a, b) => (a.priority + (a.due || '9')) < (b.priority + (b.due || '9')) ? -1 : 1); return `<div class="col"><h3><span>${l}</span><span class="muted">${ts.length}</span></h3>${ts.map(taskHtml).join('')}</div>`; }).join('')}</div></div>
@@ -1320,11 +1437,11 @@ function settingsModal() {
   <div class="field" style="grid-column:1/-1"><label for="s-k">Gemini API key (free at aistudio.google.com/apikey)</label><input id="s-k" name="geminiKey" type="password" autocomplete="off" value="${esc(st.geminiKey)}" placeholder="AIza…"></div>
   <div class="field"><label for="s-s">Assumed show rate of active confirmations (pre-event projections)</label><input id="s-s" name="showRate" type="number" min="0.1" max="1" step="0.01" value="${st.showRate}"></div>
   <div class="field"><label for="s-w">Assumed walk-ins (pre-event projections)</label><input id="s-w" name="walkins" type="number" min="0" step="1" value="${st.walkins}"></div>
-  <div class="field"><label for="s-d">Dock the AI analyst on wide screens</label><select id="s-d" name="docked"><option value="1" ${st.docked ? 'selected' : ''}>Yes</option><option value="0" ${!st.docked ? 'selected' : ''}>No</option></select></div>
+  <div class="field"><label for="s-d">Dock the AI analyst on wide screens (≥ 1280px)</label><select id="s-d" name="docked"><option value="1" ${st.docked ? 'selected' : ''}>Yes</option><option value="0" ${!st.docked ? 'selected' : ''}>No</option></select></div>
   <div class="row" style="grid-column:1/-1"><button class="btn" type="submit">Save settings</button><button class="btn ghost" type="button" data-close>Close</button></div></form>
   <p class="note">The 0.76 default is the median show rate of large free events (PheedLoop, 1,070 events: ~24% no-show for 500+ attendee free events). It is only used before the event date; after it, actual check-ins are used.</p>`, fd => {
     st.provider = fd.provider; st.model = (fd.model || 'gemini-flash-latest').trim(); st.geminiKey = (fd.geminiKey || '').trim(); st.openrouterKey = (fd.openrouterKey || '').trim(); st.orModel = (fd.orModel || '').trim(); st.showRate = Math.min(1, Math.max(0.05, Number(fd.showRate) || 0.76)); st.walkins = Math.max(0, Number(fd.walkins) || 0); st.docked = fd.docked === '1';
-    log('Settings updated'); save(); $('#app').classList.toggle('copilot-docked', st.docked && innerWidth >= 1600); recompute(); render(); if (window.GCCopilot) window.GCCopilot.detect(true); toast('Settings saved');
+    log('Settings updated'); save(); syncDock(); recompute(); render(); if (window.GCCopilot) window.GCCopilot.detect(true); toast('Settings saved');
   });
 }
 function readFile(accept, cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result), f.name); r.readAsText(f); }; i.click(); }
@@ -1357,6 +1474,9 @@ function bind() {
     const f = e.target; if (f.dataset.form === 'camp') { e.preventDefault(); const fd = Object.fromEntries(new FormData(f).entries()); App.updateCampaign(f.dataset.id, { status: fd.status, planned_budget: fd.planned_budget === '' ? undefined : fd.planned_budget, owner_id: fd.owner_id, notes: fd.notes }); toast('Campaign plan saved'); }
   });
   document.addEventListener('click', e => {
+    const tb = e.target.closest('[data-tour]');
+    if (tb) { const m = tb.closest('.modal'); if (m) m.remove(); const k = tb.dataset.tour; if (k === 'asof') { App.setAsof('2025-03-14'); location.hash = 'overview'; return toast('Now viewing 14 Mar 2025'); } if (k === 'ai') return window.GCCopilot && window.GCCopilot.toggle(true); location.hash = k; return; }
+    if (e.target.closest('.datebtn')) { const i = $('#asofd'); if (i) { try { i.showPicker(); } catch (err) { i.focus(); } } return; }
     const a = e.target.closest('[data-act],[data-asof],[data-sort],[data-camp],[data-dtab]'); if (!a) return;
     if (a.dataset.asof) return App.setAsof(a.dataset.asof);
     if (a.dataset.sort) { ui.sort = { key: a.dataset.sort, dir: ui.sort.key === a.dataset.sort ? -ui.sort.dir : 1 }; return render(); }
@@ -1365,12 +1485,14 @@ function bind() {
     const act = a.dataset.act, id = a.dataset.id;
     if (act === 'copilot') return window.GCCopilot && window.GCCopilot.toggle();
     if (act === 'settings') return settingsModal();
+    if (act === 'tour') return modal(`<div class="tourm"><h2>Reviewer quick-start</h2><p class="note">Four steps that cover the whole product in about two minutes.</p>${tourList()}<div class="row mt"><button class="btn" type="button" data-close>Got it</button></div></div>`);
+    if (act === 'tour-hide') { S.settings.tourDismissed = true; save(); render(); return toast('Quick-start hidden — reopen it with the ? button'); }
     if (act === 'close-detail') { ui.sel = null; return render(); }
     if (act === 'new-task') return modal(taskForm(null, { campaign_id: a.dataset.camp }), fd => { App.createTask(Object.assign(fd, { due_date: fd.due })); toast('Task created'); });
     if (act === 'edit-task') { const t = S.tasks.find(x => x.id === id); return modal(taskForm(t), fd => { App.updateTask(id, { title: fd.title, campaign_id: fd.campaign_id || null, owner_id: fd.owner_id || null, due: fd.due || null, priority: fd.priority, status: fd.status, metric: fd.metric, rationale: fd.rationale }); toast('Task saved'); }); }
     if (act === 'del-task') { return modal(`<h2>Delete ${esc(id)}?</h2><p>${esc((S.tasks.find(x => x.id === id) || {}).title || '')}</p><form><div class="row"><button class="btn accent" type="submit">Delete</button><button class="btn ghost" type="button" data-close>Cancel</button></div></form>`, () => { S.tasks = S.tasks.filter(x => x.id !== id); log('Deleted task ' + id); save(); render(); }); }
-    if (act === 'task-from-alert') { const al = E.diagnose(M, SNAP, App.opts()).alerts.find(x => x.id === id); if (!al) return; return modal(taskForm(null, { title: al.action, campaign_id: al.campaign_id, rationale: `${al.title}. ${al.evidence} (as of ${SNAP.as_of})`, priority: al.severity === 'high' ? 'P1' : 'P2', owner_id: al.campaign_id && M.camp[al.campaign_id] ? M.camp[al.campaign_id].owner_id : '' }), fd => { App.createTask(Object.assign(fd, { due_date: fd.due, source: 'insight' })); toast('Task created from insight'); }); }
-    if (act === 'task-from-verdict') { const v = E.evaluate(M, SNAP).find(x => x.campaign_id === id); const verb = { Scale: 'Scale', Cut: 'Cut back', Fix: 'Fix', Hold: 'Hold and monitor' }[v.verdict] || 'Review'; return modal(taskForm(null, { title: `${verb}: ${v.campaign_name}`, campaign_id: id, owner_id: M.camp[id].owner_id, rationale: v.reasons.join(' ') + ` (rules as of ${SNAP.as_of})`, priority: v.verdict === 'Cut' || v.verdict === 'Scale' ? 'P1' : 'P2' }), fd => { App.createTask(Object.assign(fd, { due_date: fd.due, source: 'insight' })); toast('Task created'); }); }
+    if (act === 'task-from-alert') { const al = E.diagnose(M, SNAP, App.opts()).alerts.find(x => x.id === id); if (!al) return; return modal(taskForm(null, { title: al.action, campaign_id: al.campaign_id, rationale: `${al.title}. ${al.evidence} (as of ${fd(SNAP.as_of)})`, priority: al.severity === 'high' ? 'P1' : 'P2', owner_id: al.campaign_id && M.camp[al.campaign_id] ? M.camp[al.campaign_id].owner_id : '' }), fd => { App.createTask(Object.assign(fd, { due_date: fd.due, source: 'insight' })); toast('Task created from insight'); }); }
+    if (act === 'task-from-verdict') { const v = E.evaluate(M, SNAP).find(x => x.campaign_id === id); const verb = { Scale: 'Scale', Cut: 'Cut back', Fix: 'Fix', Hold: 'Hold and monitor' }[v.verdict] || 'Review'; return modal(taskForm(null, { title: `${verb}: ${v.campaign_name}`, campaign_id: id, owner_id: M.camp[id].owner_id, rationale: v.reasons.join(' ') + ` (rules as of ${fd(SNAP.as_of)})`, priority: v.verdict === 'Cut' || v.verdict === 'Scale' ? 'P1' : 'P2' }), fd => { App.createTask(Object.assign(fd, { due_date: fd.due, source: 'insight' })); toast('Task created'); }); }
     if (act === 'ask-campaign') return window.GCCopilot && window.GCCopilot.ask(`Diagnose ${campName(id)} as of ${S.settings.asof}: what is working, what is not, and what should we do next?`);
     if (act === 'ask-plan') return window.GCCopilot && window.GCCopilot.ask('Review my current budget plan in the Plan tab. Where is the projection most fragile, and what would you change?');
     if (act === 'preset') { const P = S.plan; if (a.dataset.p === 'actual') { SNAP.campaigns.forEach(c => { P.alloc[c.campaign_id] = Math.round(c.spend); }); P.program = 0; Object.keys(P.on).forEach(k => { P.on[k] = false; }); } if (a.dataset.p === 'deck') { Object.assign(P, defaultState().plan); } if (a.dataset.p === 'nolevers') Object.keys(P.on).forEach(k => { P.on[k] = false; }); save(); return render(); }
@@ -1397,7 +1519,7 @@ App.boot = function (data) {
   const b = bounds(); if (!S.settings.asof || S.settings.asof < b.min || S.settings.asof > b.max) S.settings.asof = b.max;
   recompute(); shell(); bind(); render();
   if (window.GCCopilot) window.GCCopilot.init(App);
-  window.addEventListener('resize', () => { const d = S.settings.docked && innerWidth >= 1600; const a = $('#app'); if (a && a.classList.contains('copilot-docked') !== d) { a.classList.toggle('copilot-docked', d); } });
+  window.addEventListener('resize', () => { const a = $('#app'); if (a && a.classList.contains('copilot-docked') !== wantDock()) syncDock(); });
   App.reload = () => { S = load(); rebuild(); render(); };
 };
 })();
@@ -1712,12 +1834,12 @@ function shell() {
     if (b.dataset.cp === 'clear') { App.state.chat = { messages: [], gemini: [], openai: [] }; pendingNotes = []; App.save(); return paintBody(); }
     if (b.dataset.sug) return send(b.dataset.sug);
     if (b.dataset.prop) { const [act, i] = b.dataset.prop.split(':'); return act === 'ok' ? applyProposal(Number(i)) : dismissProposal(Number(i)); }
-    if (b.dataset.setkey !== undefined) { const k = $('#cp-key').value.trim(); if (!k) return; if (/^sk-or-/.test(k)) App.state.settings.openrouterKey = k; else App.state.settings.geminiKey = k; App.state.settings.provider = 'auto'; App.save(); detect(true).then(paintBody); }
+    if (b.dataset.setkey !== undefined) { const k = $('#cp-key').value.trim(); if (!k) return; if (/^sk-or-/.test(k)) App.state.settings.openrouterKey = k; else App.state.settings.geminiKey = k; App.state.settings.provider = 'auto'; App.save(); redetect().then(paintBody); }
   });
   $('#cp-form').addEventListener('submit', e => { e.preventDefault(); const i = $('#cp-in'); const v = i.value; i.value = ''; send(v); });
   $('#cp-in').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#cp-form').requestSubmit(); } });
 }
-function paintHead() { const p = $('#cp-prov'); if (p) p.textContent = provider.label + ' · as of ' + App.asof; }
+function paintHead() { const p = $('#cp-prov'); if (p) p.textContent = provider.label + ' · as of ' + App.fd(App.asof); }
 function paintBusy(on) { const b = $('#cp-send'); if (b) b.disabled = on; const body = $('#cp-body'); if (!body) return; const ex = $('#cp-busy'); if (on && !ex) { const d = document.createElement('div'); d.id = 'cp-busy'; d.className = 'msg sys'; d.innerHTML = 'Analysing live data <span class="dots"><i></i><i></i><i></i></span>'; body.appendChild(d); body.scrollTop = body.scrollHeight; } if (!on && ex) ex.remove(); }
 function paintBody() {
   const body = $('#cp-body'); if (!body) return; const msgs = App.state.chat.messages;
@@ -1738,6 +1860,8 @@ function paintBody() {
   }).join('');
   body.scrollTop = body.scrollHeight;
 }
+/* detect() and then tell the dashboard whether a model is connected (sidebar dot + docking) */
+function redetect(force) { return detect(force).then(() => { if (App.aiStatus) App.aiStatus(provider); }); }
 function toggle(force) {
   const el = $('#copilot'), app = $('#app'); if (app.classList.contains('copilot-docked') && force !== false) { $('#cp-in').focus(); return; }
   if (app.classList.contains('copilot-docked') && force === false) { app.classList.remove('copilot-docked'); App.state.settings.docked = false; App.save(); return; }
@@ -1745,8 +1869,8 @@ function toggle(force) {
 }
 
 window.GCCopilot = {
-  init(app) { App = app; E = app.engine; shell(); paintBody(); detect().then(() => paintBody()); },
-  toggle, detect, providerInfo: () => provider,
+  init(app) { App = app; E = app.engine; shell(); paintBody(); redetect().then(() => paintBody()); },
+  toggle, detect: redetect, providerInfo: () => provider,
   ask(q) { toggle(true); send(q); },
   send, refreshContext() { paintHead(); },
   reset() { pendingNotes = []; paintBody(); },

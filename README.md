@@ -2,6 +2,8 @@
 
 Single-page attendee-growth dashboard: funnel analytics, diagnosis, budget planning, task management and an embedded AI growth analyst.
 
+**Live:** https://growth-center-main.vercel.app
+
 ## Stack
 
 - `index.html`: the whole front end (no build step).
